@@ -25,7 +25,11 @@ msg = EmailMessage()
 msg["Subject"] = "VERIFICAÇÃO DE CONTA"
 msg["From"] = email
 msg["To"] = email
-msg.set_content(f"Olá! Seu código de segurança é {code}")
+msg.add_alternative(
+    f"<p>Oi! Esse e-mail saiu direto do <b>Python</b> via SMTP. Seu código de segurança é <b>{code}</b></p>",
+    subtype="html",
+)
+
 
 try:
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
